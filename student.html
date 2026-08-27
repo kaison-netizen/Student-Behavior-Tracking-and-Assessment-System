@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard นักศึกษา</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <strong>🎓 Student Behavior Track</strong>
+            <span id="studentName"></span>
+        </div>
+        <button id="logoutBtn" class="btn danger small">ออกจากระบบ</button>
+    </header>
+
+    <main class="container">
+        <section class="page-head">
+            <div>
+                <p class="eyebrow">STUDENT DASHBOARD</p>
+                <h1>ภาพรวมพฤติกรรมของฉัน</h1>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span>คะแนนจิตพิสัยคงเหลือ</span>
+                <strong id="score">-</strong>
+            </div>
+            <div class="stat-card">
+                <span>จำนวนครั้งที่ถูกบันทึก</span>
+                <strong id="recordCount">-</strong>
+            </div>
+            <div class="stat-card">
+                <span>สถานะ</span>
+                <strong id="status">-</strong>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head">
+                <h2>ประวัติพฤติกรรม</h2>
+                <button id="refreshBtn" class="btn secondary small">รีเฟรช</button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>วันที่</th>
+                            <th>ประเภท</th>
+                            <th>รายละเอียด</th>
+                            <th>หักคะแนน</th>
+                            <th>หลักฐาน</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recordsBody">
+                        <tr>
+                            <td colspan="5" class="empty">กำลังโหลด...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/student.js"></script>
+</body>
+</html>

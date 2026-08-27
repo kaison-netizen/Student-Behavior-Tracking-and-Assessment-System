@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เข้าสู่ระบบ</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="login-page">
+        <section class="login-card">
+            <a class="back-link" href="index.html">← กลับหน้าแรก</a>
+
+            <div class="logo">🎓</div>
+            <h1>เข้าสู่ระบบ</h1>
+            <p class="muted">ระบบติดตามและประเมินพฤติกรรมนักศึกษา</p>
+
+            <div class="tabs">
+                <button id="studentTab" class="tab active" type="button">นักศึกษา</button>
+                <button id="adminTab" class="tab" type="button">Admin</button>
+            </div>
+
+            <form id="loginForm">
+                <label id="usernameLabel" for="username">รหัสนักศึกษา</label>
+                <input id="username" name="username" type="text" required autocomplete="username">
+
+                <label for="password">รหัสผ่าน</label>
+                <input id="password" name="password" type="password" required autocomplete="current-password">
+
+                <button class="btn primary full" type="submit">เข้าสู่ระบบ</button>
+            </form>
+
+            <p id="message" class="message"></p>
+        </section>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
