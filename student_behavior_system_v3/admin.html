@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <strong>🛠️ Admin Dashboard</strong>
+            <span id="adminName"></span>
+        </div>
+        <button id="logoutBtn" class="btn danger small">ออกจากระบบ</button>
+    </header>
+
+    <main class="container">
+        <section class="page-head">
+            <div>
+                <p class="eyebrow">ADMIN PANEL</p>
+                <h1>จัดการพฤติกรรมนักศึกษา</h1>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span>นักศึกษาทั้งหมด</span>
+                <strong id="studentCount">-</strong>
+            </div>
+            <div class="stat-card">
+                <span>บันทึกพฤติกรรม</span>
+                <strong id="behaviorCount">-</strong>
+            </div>
+            <div class="stat-card">
+                <span>การเข้าเรียน</span>
+                <strong id="attendanceCount">-</strong>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head">
+                <h2>บันทึกพฤติกรรม</h2>
+            </div>
+
+            <form id="behaviorForm" class="form-grid">
+                <div>
+                    <label for="studentId">รหัสนักศึกษา</label>
+                    <input id="studentId" required>
+                </div>
+
+                <div>
+                    <label for="type">ประเภท</label>
+                    <select id="type" required>
+                        <option value="อุปกรณ์ไม่ครบ">อุปกรณ์ไม่ครบ</option>
+                        <option value="การแต่งกาย">การแต่งกาย</option>
+                        <option value="การเข้าเรียน">การเข้าเรียน</option>
+                        <option value="พฤติกรรม">พฤติกรรม</option>
+                        <option value="พฤติกรรมดี/จิตอาสา">พฤติกรรมดี/จิตอาสา</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="severity">ระดับ</label>
+                    <select id="severity">
+                        <option value="ต่ำ">ต่ำ</option>
+                        <option value="ปานกลาง">ปานกลาง</option>
+                        <option value="สูง">สูง</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="deductScore">หักคะแนน</label>
+                    <input id="deductScore" type="number" min="0" value="0">
+                </div>
+
+                <div class="full-width">
+                    <label for="detail">รายละเอียด</label>
+                    <textarea id="detail" rows="4" required></textarea>
+                </div>
+
+                <div class="full-width">
+                    <label>รูปหลักฐาน</label>
+                    <div class="camera-box">
+                        <video id="cameraPreview" autoplay playsinline muted></video>
+                        <canvas id="cameraCanvas" hidden></canvas>
+                        <div id="cameraPlaceholder" class="camera-placeholder">กดปุ่ม “เปิดกล้อง” เพื่อถ่ายรูปหลักฐาน</div>
+                    </div>
+                    <div class="camera-actions">
+                        <button id="startCameraBtn" class="btn secondary" type="button">📷 เปิดกล้อง</button>
+                        <button id="captureBtn" class="btn primary" type="button" disabled>📸 ถ่ายรูป</button>
+                        <button id="retakeBtn" class="btn secondary" type="button" hidden>🔄 ถ่ายใหม่</button>
+                    </div>
+                    <div id="photoPreviewWrap" class="photo-preview-wrap" hidden>
+                        <img id="photoPreview" alt="ตัวอย่างรูปหลักฐาน">
+                    </div>
+                    <input id="photoBase64" type="hidden">
+                    <small class="camera-note">ระบบจะบันทึกรูปที่ถ่ายไปยัง Google Drive อัตโนมัติ ไม่ต้องกรอกลิงก์รูป</small>
+                </div>
+
+                <div class="full-width">
+                    <label for="followup">การติดตาม</label>
+                    <input id="followup" placeholder="เช่น นัดพบครูที่ปรึกษา">
+                </div>
+
+                <div class="full-width">
+                    <button class="btn primary" type="submit">บันทึกพฤติกรรม</button>
+                </div>
+            </form>
+
+            <p id="message" class="message"></p>
+        </section>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
